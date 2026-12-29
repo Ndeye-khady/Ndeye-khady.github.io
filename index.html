@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ndeye Khady Diop, portfolio</title>
+<meta name="description" content="Ndeye Khady Diop, élève-ingénieure systèmes embarqués et IoT : projets, problèmes résolus, compétences et formation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* VOICE: sobre et précis, une fiche technique d'ingénieure ; chaque phrase porte un fait.
+   IDEA: la page se lit comme la datasheet d'un instrument : bandeau titre, zones exactes, références.
+   PICTURE: la chaîne de mesure de son parcours, du microphone étalonné au modem LTE-M puis au cloud.
+   COLOUR and TYPE: blanc, sable #f1e7da, marron #8a5a33, terracotta pour l'en-cours ; nuit #17120e. Space Grotesk 600 + Inter.
+   LAYOUT: bandeau sable, barre collante avec langue et thème, grille de fiches alignées, études de cas en colonnes. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#17120e);--ink:light-dark(#2b2118,#f1e9df);--mut:light-dark(#6b5a4a,#bfae9c);--zone:light-dark(#faf6f0,#201914);--sand:light-dark(#f1e7da,#261e17);--line:light-dark(#e4d5c2,#3d3127);--co2:light-dark(#8a5a33,#d6b18a);--tan:light-dark(#c8a27c,#a07a55);--acc:light-dark(#b0502c,#e8906a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;line-height:1.1;text-wrap:balance;margin:0}
+h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:8px}h3{font-size:19px}
+p{margin:0 0 12px;max-width:68ch}a{color:var(--co2)}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.in{max-width:1240px;margin:0 auto}
+.lead{color:var(--mut);margin-bottom:28px}
+.tag{display:inline-block;font-size:13px;line-height:1.3;padding:3px 9px;border:1px solid var(--line);border-radius:4px;margin:0 6px 6px 0;background:var(--bg)}
+.ic{width:1.15em;height:1.15em;flex:none}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+.skip{position:absolute;left:-999px;top:8px;background:var(--co2);color:var(--bg);padding:10px 14px;border-radius:6px;z-index:9}.skip:focus{left:12px}
+@media print{.nav,.cta,.skip{display:none!important}.top,.foot,#projets,#competences{background:#fff!important}.card,.case,.sk>div,.tl>div{break-inside:avoid}body{font-size:12px}.band{padding:16px 0}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#parcours" data-i18n="skip">Aller au contenu</a>
+
+<style>
+.top{background:var(--sand);color:var(--ink)}
+.top .in{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.id{display:flex;gap:20px;align-items:center;margin-bottom:22px}
+.id img{width:96px;height:96px;border-radius:50%;object-fit:cover;border:3px solid var(--tan);flex:none;background:#fff}
+.top h1{font-size:clamp(34px,5vw,52px);color:var(--ink)}
+.role{font:500 18px/1.4 "Space Grotesk",sans-serif;color:var(--co2);margin-top:6px}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.btn{display:inline-flex;align-items:center;gap:.5em;min-height:44px;padding:0 18px;border-radius:6px;font-weight:600;text-decoration:none;border:2px solid var(--co2);color:var(--co2)}
+.btn.f{background:var(--co2);color:var(--bg)}
+.btn:focus-visible{outline:3px solid var(--tan);outline-offset:2px}
+.mail{font-size:14px;color:var(--mut);margin-top:10px}
+.chain{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:22px 18px 18px;position:relative;margin:0}
+.chain .wave{position:absolute;left:18px;right:18px;top:62px;height:44px;width:calc(100% - 36px)}
+.st4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;position:relative}
+.s{background:var(--zone);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:12px 10px;text-align:center;box-shadow:0 4px 0 var(--line)}
+.s svg{width:44px;height:44px;display:block;margin:0 auto 6px}
+.s b{display:block;font:600 14px/1.25 "Space Grotesk",sans-serif}
+.s small{display:block;font-size:13px;color:var(--mut);line-height:1.3;margin-top:3px}
+.s.now{outline:2px solid var(--acc);outline-offset:2px}
+.cap{color:var(--mut);font-size:14px;margin:14px 0 0;max-width:none}
+@media(max-width:900px){.top .in{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.st4{grid-template-columns:repeat(2,minmax(0,1fr))}.chain .wave{display:none}.id img{width:76px;height:76px}}
+</style>
+<header class="band top">
+ <div class="in">
+  <div>
+   <div class="id">
+    <img src="data:image/jpeg;base64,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" alt="Portrait de Ndeye Khady Diop" data-i18n-alt="alt.photo">
+    <div>
+     <h1>Ndeye Khady Diop</h1>
+     <div class="role" data-i18n="role">Élève-ingénieure systèmes embarqués et IoT</div>
+    </div>
+   </div>
+   <p data-i18n="hero.p1">Je suis en dernière année du cycle ingénieur Électronique et Systèmes Embarqués de Polytech Nice Sophia, en alternance chez ACOEM, à Lissieu près de Lyon, depuis septembre 2025. J'y ai commencé par automatiser des bancs d'étalonnage et de test d'instruments acoustiques, selon les normes CEI. Aujourd'hui, j'écris en C le logiciel d'un modem LTE-M qui envoie les mesures d'un sonomètre vers le cloud.</p>
+   <p data-i18n="hero.p2">Diplômée en septembre 2027, je recherche un poste d'ingénieure en systèmes embarqués, IoT ou validation système à partir de septembre 2027.</p>
+   <div class="cta">
+    <a class="btn f" href="#projets"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14m-6-6 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="b.proj">Voir les projets</span></a>
+    <a class="btn" href="https://www.linkedin.com/in/ndeye-khadydiop"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 10.5V17M8 7.2v.1M11.5 17v-6.5M11.5 13.3c0-1.8 1-2.8 2.4-2.8s2.4 1 2.4 2.8V17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>LinkedIn</a>
+    <a class="btn" href="https://github.com/Ndeye-khady"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4 1.3-4-2-6-2.5m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1-.3-3.4 1.3a11.7 11.7 0 0 0-6.2 0C6.6 2.7 5.6 3 5.6 3a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4.2 9.4c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>GitHub</a>
+    <a class="btn" href="mailto:diopdykhady@gmail.com"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span data-i18n="b.mail">Me contacter</span></a>
+   </div>
+   <div class="mail">diopdykhady@gmail.com</div>
+  </div>
+  <figure class="chain">
+   <svg class="wave" viewBox="0 0 400 44" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22 C 12 4, 24 4, 36 22 S 60 40, 72 22 S 96 4, 108 22 S 132 40, 144 22 L 200 22 L 210 10 L 220 34 L 230 10 L 240 34 L 250 22 L 400 22" fill="none" stroke="#c8a27c" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>
+   <div class="st4">
+    <div class="s"><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="16" y="5" width="12" height="22" rx="6" fill="#a8784f"/><rect x="18" y="7" width="8" height="6" rx="3" fill="#e6d2b8"/><path d="M11 21a11 11 0 0 0 22 0" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M22 32v7M15 39h14" stroke="currentColor" stroke-width="2.5"/></svg><b data-i18n="c1.t">Étalonnage de microphones</b><small data-i18n="c1.d">Alternance, 2025-2026</small></div>
+    <div class="s"><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="12" y="4" width="20" height="36" rx="4" fill="currentColor"/><rect x="15" y="8" width="14" height="10" rx="1.5" fill="#e6d2b8"/><path d="M17 15l2-3 2 4 2-5 2 4 2-2" fill="none" stroke="#3a2c20" stroke-width="1.4"/><circle cx="22" cy="27" r="4" fill="#a8784f"/><rect x="17" y="34" width="10" height="2.5" rx="1" fill="#6b5a4a"/></svg><b data-i18n="c2.t">Banc de test de sonomètres</b><small data-i18n="c2.d">Alternance, 2026</small></div>
+    <div class="s now"><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="7" y="18" width="30" height="20" rx="3" fill="#a8784f"/><rect x="11" y="22" width="12" height="12" rx="1" fill="currentColor"/><circle cx="30" cy="28" r="2.5" fill="#d93a1c"/><path d="M30 18V9" stroke="currentColor" stroke-width="2.5"/><path d="M24 8a8 8 0 0 1 12 0M26.5 11a4.5 4.5 0 0 1 7 0" fill="none" stroke="currentColor" stroke-width="2"/></svg><b data-i18n="c3.t">Modem LTE-M en C</b><small data-i18n="c3.d">En cours, 2026-2027</small></div>
+    <div class="s"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M13 32a8 8 0 0 1 0-16 10 10 0 0 1 19 3 6.5 6.5 0 0 1 0 13z" fill="#f6ede2" stroke="#a8784f" stroke-width="2.5"/><path d="M17 26h10M22 21v10" stroke="#a8784f" stroke-width="2.5"/></svg><b data-i18n="c4.t">Données dans le cloud</b><small data-i18n="c4.d">MQTT sur TLS</small></div>
+   </div>
+   <figcaption class="cap" data-i18n="cap">Mon parcours en alternance suit une chaîne de mesure : d'abord le capteur, puis l'instrument, puis le logiciel embarqué qui transmet les données.</figcaption>
+  </figure>
+ </div>
+</header>
+
+<style>
+.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav .bar{display:flex;align-items:center;gap:12px;max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+.nav .scroll{display:flex;gap:2px;white-space:nowrap;flex:1;overflow-x:auto;scrollbar-width:none}
+.nav .scroll::-webkit-scrollbar{display:none}
+.nav .scroll a{flex:none;display:inline-flex;align-items:center;min-height:52px;padding:0 12px;color:var(--mut);text-decoration:none;font-size:15px;font-weight:500;box-shadow:inset 0 -3px 0 transparent;transition:color .2s,box-shadow .2s}
+.nav .scroll a:hover,.nav .scroll a:focus-visible{color:var(--ink);outline:none;box-shadow:inset 0 -3px 0 var(--line)}
+.nav .scroll a.on{color:var(--co2);box-shadow:inset 0 -3px 0 var(--co2);font-weight:600}
+.ctl{display:flex;align-items:center;gap:8px;flex:none}
+.seg{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.seg button,.th{font:600 14px/1 Inter,sans-serif;background:none;border:0;color:var(--mut);min-height:36px;min-width:40px;padding:0 10px;cursor:pointer}
+.seg .sep{color:var(--line);font-size:14px}
+.seg button[aria-pressed=true]{color:var(--co2);background:var(--zone)}
+.th{display:inline-flex;align-items:center;gap:.45em;border:1px solid var(--line);border-radius:6px}
+.seg button:focus-visible,.th:focus-visible{outline:2px solid var(--co2);outline-offset:-2px}
+@media(max-width:600px){.nav .bar{gap:6px;padding-right:12px}.seg button{min-width:36px;padding:0 8px}.th{padding:0 8px}}
+</style>
+<nav class="nav" aria-label="Sections" data-i18n-aria="nav.aria"><div class="bar">
+ <div class="scroll" id="navl">
+  <a href="#parcours" data-i18n="n.parcours">Parcours</a><a href="#projets" data-i18n="n.projets">Projets</a><a href="#cas" data-i18n="n.cas">Problèmes résolus</a><a href="#competences" data-i18n="n.comp">Compétences</a><a href="#formation" data-i18n="n.form">Formation</a><a href="#contact">Contact</a>
+ </div>
+ <div class="ctl">
+  <div class="seg" role="group" aria-label="Langue" data-i18n-aria="lang.aria"><button type="button" id="lfr" lang="fr" aria-pressed="true">FR</button><span class="sep" aria-hidden="true">|</span><button type="button" id="len" lang="en" aria-pressed="false">EN</button></div>
+  <button type="button" class="th" id="thm"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" id="thi"></svg><span id="tht">Sombre</span></button>
+ </div>
+</div></nav>
+
+<style>
+.tl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:3px solid var(--co2)}
+.tl>div{padding:18px 18px 4px 0;position:relative}
+.tl>div::before{content:"";position:absolute;top:-9px;left:0;width:15px;height:15px;border-radius:50%;background:var(--bg);border:3px solid var(--co2)}
+.tl .d{font:600 14px/1.3 "Space Grotesk",sans-serif;color:var(--co2);margin-bottom:6px}
+.tl p{font-size:15px;color:var(--mut)}
+@media(max-width:800px){.tl{grid-template-columns:minmax(0,1fr);border-top:0;border-left:3px solid var(--co2);margin-left:6px}.tl>div{padding:0 0 18px 22px}.tl>div::before{top:3px;left:-9px}}
+</style>
+<section class="band" id="parcours"><div class="in">
+ <h2 data-i18n="n.parcours">Parcours</h2>
+ <p class="lead" data-i18n="par.lead">Une alternance dans l'instrumentation acoustique, chez un fabricant d'équipements de surveillance du bruit et des vibrations, complétée par quatorze semaines de recherche appliquée au Vietnam.</p>
+ <div class="tl">
+  <div><div class="d" data-i18n="t1.d">Sept. 2025 à févr. 2026</div><h3 data-i18n="t1.t">Banc d'étalonnage de microphones</h3><p data-i18n="t1.p">Laboratoire de métrologie ACOEM, accrédité COFRAC. Procédures MET/CAL, calcul d'incertitudes, certificats générés automatiquement.</p></div>
+  <div><div class="d" data-i18n="t2.d">Printemps 2026</div><h3 data-i18n="t2.t">Banc de test de sonomètres</h3><p data-i18n="t2.p">Banc Python qui vérifie un prototype de sonomètre selon les essais de type des normes CEI 61672-2 et CEI 61260-2.</p></div>
+  <div><div class="d" data-i18n="t3.d">2026, 14 semaines</div><h3 data-i18n="t3.t">Mobilité au Vietnam</h3><p data-i18n="t3.p">DNIIT, Danang University of Science and Technology. Cellule robotisée de tri par vision, travail en anglais.</p></div>
+  <div><div class="d" data-i18n="t4.d">Depuis sept. 2026</div><h3 data-i18n="t4.t">Station acoustique connectée</h3><p data-i18n="t4.p">Logiciel C embarqué sur modem cellulaire LTE-M : lecture d'un sonomètre et envoi sécurisé des mesures vers le cloud.</p></div>
+ </div>
+</div></section>
+
+<style>
+#projets{background:var(--zone)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:22px;display:flex;flex-direction:column}
+.card .k{font-size:13px;color:var(--mut);margin-bottom:6px;display:flex;flex-wrap:wrap;gap:6px 12px}
+.card .k .st{display:inline-flex;align-items:center;gap:.35em;font-weight:600;color:var(--acc)}.card .k .st.ok{color:var(--co2)}.card .k .st svg{width:1.05em;height:1.05em}
+.card h3{margin-bottom:10px}
+.card ul{margin:0 0 14px;padding-left:18px}.card li{margin-bottom:6px}
+.res{background:var(--zone);border-left:3px solid var(--tan);padding:10px 12px;margin:0 0 14px;font-size:15px;border-radius:0 6px 6px 0}.res b{color:var(--co2)}
+.card .tags{margin-top:auto}
+.sub{font:600 15px/1.3 "Space Grotesk",sans-serif;color:var(--co2);margin:34px 0 12px}
+@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="projets"><div class="in">
+ <h2 data-i18n="n.projets">Projets</h2>
+ <p class="lead" data-i18n="pro.lead">Les quatre premiers viennent de l'entreprise et de la mobilité, les suivants de l'école. Chaque fiche donne le besoin, ce que j'ai construit et le résultat obtenu, avec son état réel.</p>
+ <div class="grid" id="pro"></div>
+ <div class="sub" data-i18n="pro.sub">Projets et travaux à Polytech</div>
+ <div class="grid" id="ecole"></div>
+</div></section>
+
+<style>
+.cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.case{border-top:3px solid var(--co2);padding-top:14px}
+.case dl{margin:12px 0 0}.case dt{font:600 13px/1.3 "Space Grotesk",sans-serif;color:var(--co2);margin-top:12px}.case dd{margin:2px 0 0;font-size:15px}
+@media(max-width:900px){.cases{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="cas"><div class="in">
+ <h2 data-i18n="cas.h">Trois problèmes que j'ai résolus</h2>
+ <p class="lead" data-i18n="cas.lead">Dans les trois cas, le symptôme ne montrait pas la cause. J'ai écarté les hypothèses une par une jusqu'à la trouver.</p>
+ <div class="cases" id="cases"></div>
+</div></section>
+
+<style>
+#competences{background:var(--zone)}
+.sk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.sk>div{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:18px}
+.sk h3{font-size:16px;margin-bottom:10px}
+@media(max-width:900px){.sk{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.sk{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="competences"><div class="in">
+ <h2 data-i18n="n.comp">Compétences</h2>
+ <p class="lead" data-i18n="sk.lead">Ce que j'ai utilisé en projet, en entreprise ou en travaux pratiques.</p>
+ <div class="sk" id="skills"></div>
+</div></section>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(20px,4vw,56px)}
+.row{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.row .y{font:600 14px/1.5 "Space Grotesk",sans-serif;color:var(--co2);white-space:nowrap}
+.row p{margin:0;font-size:15px}.row p+p{color:var(--mut)}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="formation"><div class="in two">
+ <div>
+  <h2 data-i18n="n.form">Formation</h2>
+  <div class="row"><div class="y">2024-2027</div><div><p data-i18n="f1.a"><b>Polytech Nice Sophia</b>, Université Côte d'Azur. Diplôme d'ingénieur Électronique et Systèmes Embarqués, par apprentissage avec l'ITII PACA.</p><p data-i18n="f1.b">Mineure Systèmes embarqués en 5e année : architecture IoT, exécutif temps réel, Linux embarqué, IA embarquée, conception sur SoC FPGA, HLS, vérification de circuits.</p></div></div>
+  <div class="row"><div class="y">2023-2024</div><div><p data-i18n="f2"><b>Université de Rennes</b>, Licence 2 Informatique et Sciences et Technologies du Numérique.</p></div></div>
+  <div class="row"><div class="y">2022-2023</div><div><p data-i18n="f3"><b>Université de Bretagne Occidentale</b>, Licence 1 Informatique et Sciences pour l'Ingénieur.</p></div></div>
+  <div class="row"><div class="y">2022</div><div><p data-i18n="f4"><b>Baccalauréat scientifique</b>, Lycée Amadou Sow Ndiaye.</p></div></div>
+ </div>
+ <div>
+  <h2 data-i18n="lg.h">Langues</h2>
+  <div class="row"><div class="y">Wolof</div><div><p data-i18n="lg.wo">Langue maternelle.</p></div></div>
+  <div class="row"><div class="y" data-i18n="lg.fr.n">Français</div><div><p data-i18n="lg.fr">Bilingue, appris à l'école et pratiqué au quotidien.</p></div></div>
+  <div class="row"><div class="y" data-i18n="lg.en.n">Anglais</div><div><p data-i18n="lg.en">B2, TOEIC 810/990. Toute la mobilité au Vietnam s'est faite en anglais, et je lis normes et documentations constructeur en anglais au quotidien.</p></div></div>
+  <div class="row"><div class="y" data-i18n="lg.es.n">Espagnol</div><div><p data-i18n="lg.es">Intermédiaire.</p></div></div>
+ </div>
+</div></section>
+
+<style>
+.foot{background:var(--sand);color:var(--ink)}
+.foot .note{font-size:13px;color:var(--mut);margin-top:26px}
+</style>
+<footer class="band foot" id="contact"><div class="in">
+ <h2>Contact</h2>
+ <p data-i18n="ct.p">Pour un poste à partir de septembre 2027, ou pour parler d'un projet de systèmes embarqués ou d'IoT, écrivez-moi.</p>
+ <div class="cta">
+  <a class="btn f" href="mailto:diopdykhady@gmail.com"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>diopdykhady@gmail.com</a>
+  <a class="btn" href="https://www.linkedin.com/in/ndeye-khadydiop"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 10.5V17M8 7.2v.1M11.5 17v-6.5M11.5 13.3c0-1.8 1-2.8 2.4-2.8s2.4 1 2.4 2.8V17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>LinkedIn</a>
+  <a class="btn" href="https://github.com/Ndeye-khady"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4 1.3-4-2-6-2.5m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1-.3-3.4 1.3a11.7 11.7 0 0 0-6.2 0C6.6 2.7 5.6 3 5.6 3a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4.2 9.4c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>github.com/Ndeye-khady</a>
+ </div>
+ <p class="note" data-i18n="ct.note">Les projets réalisés chez ACOEM sont décrits sans détail confidentiel : pas de code, pas de configuration, pas de nom de produit non commercialisé.</p>
+</div></footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+
+const EN={
+ "skip":"Skip to content","alt.photo":"Portrait of Ndeye Khady Diop","nav.aria":"Sections","lang.aria":"Language",
+ "role":"Engineering student, embedded systems and IoT",
+ "hero.p1":"I am in the final year of the Electronics and Embedded Systems engineering programme at Polytech Nice Sophia, and an apprentice at ACOEM in Lissieu, near Lyon, since September 2025. I started by automating calibration and test benches for acoustic instruments to IEC standards. Today I write the C software of an LTE-M modem that sends sound level meter readings to the cloud.",
+ "hero.p2":"Graduating in September 2027, I am looking for an engineering position in embedded systems, IoT or system validation, starting in September 2027.",
+ "b.proj":"See projects","b.mail":"Contact me",
+ "c1.t":"Microphone calibration","c1.d":"Apprenticeship, 2025-2026","c2.t":"Sound level meter test bench","c2.d":"Apprenticeship, 2026",
+ "c3.t":"LTE-M modem in C","c3.d":"In progress, 2026-2027","c4.t":"Data in the cloud","c4.d":"MQTT over TLS",
+ "cap":"My apprenticeship follows a measurement chain: first the sensor, then the instrument, then the embedded software that transmits the data.",
+ "n.parcours":"Background","n.projets":"Projects","n.cas":"Problems solved","n.comp":"Skills","n.form":"Education",
+ "par.lead":"An apprenticeship in acoustic instrumentation, at a manufacturer of noise and vibration monitoring equipment, plus fourteen weeks of applied research in Vietnam.",
+ "t1.d":"Sept. 2025 to Feb. 2026","t1.t":"Microphone calibration bench","t1.p":"ACOEM metrology laboratory, COFRAC accredited. MET/CAL procedures, uncertainty calculation, automatically generated certificates.",
+ "t2.d":"Spring 2026","t2.t":"Sound level meter test bench","t2.p":"Python bench that checks a prototype sound level meter against the type tests of IEC 61672-2 and IEC 61260-2.",
+ "t3.d":"2026, 14 weeks","t3.t":"Exchange in Vietnam","t3.p":"DNIIT, Danang University of Science and Technology. Vision-guided robotic sorting cell, work carried out in English.",
+ "t4.d":"Since Sept. 2026","t4.t":"Connected acoustic station","t4.p":"Embedded C software on an LTE-M cellular modem: reads a sound level meter and sends the measurements securely to the cloud.",
+ "pro.lead":"The first four come from the company and the exchange, the others from school. Each card gives the need, what I built and the result, with its actual status.",
+ "pro.sub":"Projects and coursework at Polytech",
+ "cas.h":"Three problems I solved","cas.lead":"In all three cases, the symptom did not point to the cause. I ruled out hypotheses one by one until I found it.",
+ "sk.lead":"What I have used in projects, at work or in lab sessions.",
+ "f1.a":"<b>Polytech Nice Sophia</b>, Université Côte d'Azur. Engineering degree in Electronics and Embedded Systems, apprenticeship track with ITII PACA.",
+ "f1.b":"Embedded systems minor in the final year: IoT architecture, real-time operating systems, embedded Linux, embedded AI, SoC FPGA design, HLS, circuit verification.",
+ "f2":"<b>Université de Rennes</b>, second year of a bachelor's degree in Computer Science and Digital Technologies.",
+ "f3":"<b>Université de Bretagne Occidentale</b>, first year of a bachelor's degree in Computer Science and Engineering Sciences.",
+ "f4":"<b>Scientific baccalaureate</b>, Lycée Amadou Sow Ndiaye.",
+ "lg.h":"Languages","lg.wo":"Native language.","lg.fr.n":"French","lg.fr":"Bilingual, learned at school and used every day.",
+ "lg.en.n":"English","lg.en":"B2, TOEIC 810/990. The whole exchange in Vietnam was in English, and I read standards and manufacturer documentation in English every day.",
+ "lg.es.n":"Spanish","lg.es":"Intermediate.",
+ "ct.p":"For a position starting in September 2027, or to talk about an embedded systems or IoT project, write to me.",
+ "ct.note":"Projects carried out at ACOEM are described without confidential detail: no code, no configuration, no names of unreleased products."
+};
+
+const UI={
+ fr:{res:"Résultat.",gh:"Code sur GitHub",st:{run:"En cours",done:"Terminé",op:"Opérationnel"},dl:["Symptôme","Démarche","Cause","Solution"],dark:"Sombre",light:"Clair",toDark:"Passer en mode sombre",toLight:"Passer en mode clair",title:"Ndeye Khady Diop, portfolio",desc:"Ndeye Khady Diop, élève-ingénieure systèmes embarqués et IoT : projets, problèmes résolus, compétences et formation."},
+ en:{res:"Result.",gh:"Code on GitHub",st:{run:"In progress",done:"Completed",op:"Operational"},dl:["Symptom","Approach","Root cause","Fix"],dark:"Dark",light:"Light",toDark:"Switch to dark mode",toLight:"Switch to light mode",title:"Ndeye Khady Diop, portfolio",desc:"Ndeye Khady Diop, engineering student in embedded systems and IoT: projects, problems solved, skills and education."}
+};
+
+const DATA={
+fr:{
+ pro:[
+ {t:"Station acoustique connectée sur modem LTE-M",ctx:"ACOEM, 2026-2027",st:"run",
+  why:"Il faut une station de mesure du bruit autonome et alimentée par panneau solaire. J'écris donc l'application directement sur le processeur du modem, sans microcontrôleur supplémentaire.",
+  did:["Application C embarquée sur modem Telit ME310G1 (Telit AppZone) qui lira le sonomètre SLM50 par liaison RS232 et enverra ses mesures en MQTT sur TLS.","Connectivité validée depuis le modem : réseau LTE-M, contexte de données, heure réseau, DNS, socket TCP.","Authentification TLS mutuelle par certificat client établie après avoir trouvé la cause d'un échec de handshake (voir les problèmes résolus).","Mise en service de l'identité de l'appareil prototypée d'abord en Python, pour avoir une référence fiable avant de passer au C."],
+  r:"Le modem s'authentifie auprès du serveur en TLS mutuel. Étapes suivantes : publication MQTT de bout en bout, lecture du sonomètre, mise en veille entre deux envois.",
+  tech:["C embarqué","LTE-M","TLS mutuel","MQTT","RS232","OpenSSL","Python"]},
+ {t:"Banc de test automatisé pour sonomètres",ctx:"ACOEM, 2026",st:"done",
+  why:"Avant l'homologation officielle d'un nouveau sonomètre, ACOEM doit vérifier en interne qu'il passe les essais de type. Faits à la main, ces essais étaient longs et certains étaient impossibles à synchroniser.",
+  did:["Banc en Python orienté objet, en trois blocs : pilotage des instruments, calculs de conformité, interface Streamlit.","Pilotage d'un générateur DS360 en SCPI sur RS232 et du sonomètre par les exécutables du protocole PTB.","Étude de faisabilité article par article : 8 essais des normes CEI 61672-2 et CEI 61260-2 automatisés. L'essai des constantes de temps a été écarté, car la latence du bus série (150 à 200 ms par requête) ne permettait pas une mesure fiable.","Contrôle de la bande passante effective par intégration numérique sur 12 filtres d'octave de 8 Hz à 16 kHz."],
+  r:"Les 8 essais retenus s'exécutent sans intervention et donnent un verdict de conformité automatique. La limite du banc à 31,5 Hz est expliquée et documentée.",
+  tech:["Python","Streamlit","SCPI","RS232","CEI 61672-2","CEI 61260-2","Traitement du signal"]},
+ {t:"Banc automatisé d'étalonnage de microphones",ctx:"ACOEM, laboratoire COFRAC, 2025-2026",st:"op",
+  why:"Au laboratoire de métrologie, l'étalonnage des microphones demandait des réglages et des saisies manuelles. Cela créait de la variabilité entre opérateurs et un risque d'erreur sur les certificats.",
+  did:["Procédures MET/CAL pour la sensibilité à 1 kHz (méthode par comparaison, CEI 61094-5) et la réponse en fréquence de 125 Hz à 16 kHz (actionneur électrostatique, CEI 61094-6).","Pilotage d'un générateur, d'un multimètre et d'une matrice de commutation en GPIB et RS232 ; la matrice, non reconnue par MET/CAL, est commandée par chargement de sa DLL.","Incertitudes calculées selon le GUM (somme quadratique, facteur d'élargissement k = 2).","Résultats enregistrés en base SQL Server et certificat PDF généré par Crystal Reports : il n'y a plus de saisie manuelle."],
+  r:"La chaîne complète, du pilotage des instruments jusqu'au certificat PDF, fonctionne. Une campagne de mesures comparatives doit encore valider le banc sur le plan métrologique.",
+  tech:["MET/CAL","GPIB","SCPI","SQL Server","Crystal Reports","Métrologie","GUM"]},
+ {t:"Cellule robotisée de tri par vision",ctx:"DNIIT, Danang, Vietnam, 2026",st:"done",
+  why:"Mobilité internationale de 14 semaines. Le sujet initial, sur des réseaux de neurones impulsionnels sous ROS 2, n'était pas réalisable sur la plateforme disponible. Il a été réorienté avec l'encadrement vers une cellule qui identifie et trie des objets sur un convoyeur.",
+  did:["Détection par soustraction de fond (MOG2) et par couleur dans l'espace HSV, avec correction de la balance des blancs.","Suivi des objets par filtre de Kalman, calibration pixels vers millimètres, estimation de la vitesse.","Prototype validé sur webcam, puis porté sur une caméra industrielle GigE Vision.","Robot ABB IRB 1200 programmé en RAPID, simulé sous RobotStudio, puis synchronisé avec le convoyeur (Conveyor Tracking)."],
+  r:"Chaîne complète intégrée : les objets sont détectés, suivis et saisis sur le convoyeur en mouvement, puis déposés selon leur couleur.",
+  tech:["Python","OpenCV","Filtre de Kalman","GigE Vision","ABB RAPID","RobotStudio","Anglais"]}],
+ ecole:[
+ {t:"Navigation autonome d'un TurtleBot3",ctx:"Projet de 5e année, en binôme",st:"run",
+  why:"Il s'agit de faire naviguer un robot mobile en intérieur à partir d'une carte construite au lidar.",
+  did:["Environnement ROS 2 Jazzy dans un conteneur Docker, SLAM avec Cartographer et un RPLidar A1.","Raspberry Pi 4 sous Ubuntu 24.04 configurée sans interface graphique (cloud-init, SSH)."],
+  r:"La cartographie lidar fonctionne et la Raspberry Pi est accessible à distance. Étape suivante : piloter le robot depuis le PC.",
+  tech:["ROS 2","SLAM","Docker","Raspberry Pi","Linux"],gh:"https://github.com/Ndeye-khady/Turtlebot3_SLAM"},
+ {t:"Reconnaissance de gestes sur microcontrôleur",ctx:"Hackathon IA embarquée",st:"run",
+  why:"Il faut reconnaître cinq gestes à partir des capteurs d'une carte STM32, avec un modèle qui tient dans la mémoire du microcontrôleur.",
+  did:["Collecte et annotation de séries temporelles avec Label Studio.","Chaîne PyTorch, quantification et génération de code C, travaillée d'abord en travaux pratiques."],
+  r:"L'outil d'annotation est configuré pour les cinq classes ; l'enregistrement des données est en cours.",
+  tech:["PyTorch","Quantification","STM32","TinyML"]},
+ {t:"Convertisseur analogique-numérique SAR",ctx:"Projet d'électronique",st:"done",
+  why:"Il s'agit de concevoir un CAN à approximations successives, du schéma jusqu'à la mesure.",
+  did:["PCB conçu sous KiCad et validé par des mesures sur banc.","Logique de contrôle simulée sous Quartus, performances analysées sous LTSpice.","Acquisition et transmission en temps réel par RS232 sur ESP32 et Arduino, analyse fréquentielle affichée sur écran TFT."],
+  tech:["KiCad","Quartus","LTSpice","ESP32","RS232"]},
+ {t:"Analyse de sécurité d'un système embarqué",ctx:"Projet de cybersécurité",st:"done",
+  why:"Le but est de trouver les points faibles d'un système à base de STM32 qui communique avec des capteurs et une EEPROM.",
+  did:["Transmission chiffrée de données sur STM32 par UART.","Analyse des échanges I2C avec une EEPROM et des capteurs de température, puis proposition de contre-mesures."],
+  tech:["STM32","UART","I2C","Chiffrement"]},
+ {t:"Travaux pratiques avancés de 5e année",ctx:"Mineure Systèmes embarqués",st:"",
+  why:"Ce sont les travaux pratiques qui complètent les projets ci-dessus.",
+  did:["Linux embarqué sur ZedBoard : compilation du noyau avec PetaLinux et pilote caractère pour les LED.","FreeRTOS sur ESP32-S3 : tâches, files de messages, sémaphores et mutex.","IoT sur ESP32-C6 : ADC, UART, I2C, MQTT, Node-RED.","Vérification d'un routeur en SystemVerilog et UVM."],
+  tech:["Linux embarqué","PetaLinux","FreeRTOS","ESP-IDF","UVM"]}],
+ cases:[
+ {t:"Le handshake TLS qui échouait sur le modem",p:"Sur le modem, l'ouverture de la connexion TLS renvoyait -1. Les mêmes clé et certificat fonctionnaient pourtant en Python sur PC.",h:"Le réseau et l'heure étaient déjà validés séparément. J'ai ensuite vérifié les fichiers chargés sur le modem, puis leur format.",c:"La pile TLS du modem n'accepte que les clés privées au format PKCS#8. Python et OpenSSL acceptent aussi l'ancien format, ce qui masquait le problème.",s:"J'ai converti la clé avec OpenSSL et le handshake est passé. La conversion est maintenant une étape de la procédure de mise en service."},
+ {t:"Pas de surcharge détectée à 31,5 Hz",p:"Pendant un essai de la norme CEI 61672-2, le sonomètre ne déclenchait jamais son indicateur de surcharge pour le demi-cycle négatif à 31,5 Hz, même avec le générateur au maximum.",h:"Le même code fonctionnait à 1 et 4 kHz, et sur un autre modèle de sonomètre. Ajouter un atténuateur ne changeait rien. J'ai alors calculé la durée du signal et son atténuation.",c:"À 31,5 Hz, le demi-cycle dure 15,8 ms au lieu de 0,5 ms à 1 kHz, et la pondération A atténue le signal d'environ 39 dB. Le générateur ne peut pas fournir assez de tension.",s:"J'ai conclu à une limite physique du banc, sans défaut logiciel, ce que confirmait l'absence de cet essai dans les rapports d'homologation des deux modèles."},
+ {t:"Une caméra industrielle qui ne renvoyait aucune image",p:"Une fois le traitement porté de la webcam vers la caméra GigE Vision, le programme ne recevait plus d'image, sans aucun message d'erreur.",h:"Les algorithmes étaient déjà validés sur webcam, donc la cause était forcément dans la configuration de la caméra.",c:"La caméra attendait un déclenchement externe, puis s'arrêtait après une seule image. Elle gardait aussi des réglages de résolution d'une session à l'autre.",s:"J'ai passé la caméra en acquisition libre et continue, et ses paramètres sont maintenant remis à zéro à chaque démarrage."}],
+ skills:[["Langages",["C","Python","C#","Java","SQL","VHDL","Verilog","SystemVerilog","Assembleur ARM"]],["Embarqué et temps réel",["STM32","ESP32 (ESP-IDF)","FreeRTOS","Linux embarqué","PetaLinux","Pilotes noyau","Modem Telit AppZone","FPGA et SoC FPGA"]],["Communication et IoT",["LTE-M","MQTT","TLS et certificats","HTTP / REST","UART","I2C","SPI","RS232","GPIB / SCPI"]],["Test et mesure",["Bancs de test automatisés","CEI 61672","CEI 61260","CEI 61094","Incertitudes (GUM)","MET/CAL","TestStand"]],["Robotique, vision et IA",["ROS 2","OpenCV","Filtre de Kalman","ABB RAPID","PyTorch","Quantification de modèles"]],["Outils",["Git","Docker","KiCad","LTSpice","Quartus","Cadence","MATLAB","Wireshark","Streamlit","Crystal Reports"]]]
+},
+en:{
+ pro:[
+ {t:"Connected acoustic station on an LTE-M modem",ctx:"ACOEM, 2026-2027",st:"run",
+  why:"The goal is a standalone, solar-powered noise monitoring station. I am therefore writing the application directly on the modem's processor, with no additional microcontroller.",
+  did:["Embedded C application on a Telit ME310G1 modem (Telit AppZone) that will read the SLM50 sound level meter over RS232 and send its measurements over MQTT with TLS.","Connectivity validated from the modem: LTE-M network, data context, network time, DNS, TCP socket.","Mutual TLS authentication with a client certificate working, after I found the cause of a handshake failure (see problems solved).","Device identity provisioning prototyped in Python first, to have a reliable reference before moving to C."],
+  r:"The modem authenticates to the server over mutual TLS. Next steps: end-to-end MQTT publishing, reading the sound level meter, and sleep between transmissions.",
+  tech:["Embedded C","LTE-M","Mutual TLS","MQTT","RS232","OpenSSL","Python"]},
+ {t:"Automated test bench for sound level meters",ctx:"ACOEM, 2026",st:"done",
+  why:"Before a new sound level meter goes to official type approval, ACOEM must check in-house that it passes the type tests. Done by hand, these tests were slow and some could not be synchronised.",
+  did:["Object-oriented Python bench in three blocks: instrument control, compliance calculations, Streamlit interface.","Control of a DS360 generator over SCPI on RS232, and of the sound level meter through the PTB protocol executables.","Clause-by-clause feasibility study: 8 tests from IEC 61672-2 and IEC 61260-2 automated. The time-weighting test was left out because the serial bus latency (150 to 200 ms per request) did not allow a reliable measurement.","Effective bandwidth check by numerical integration over 12 octave filters from 8 Hz to 16 kHz."],
+  r:"The 8 selected tests run without intervention and give an automatic pass/fail verdict. The bench limit at 31.5 Hz is explained and documented.",
+  tech:["Python","Streamlit","SCPI","RS232","IEC 61672-2","IEC 61260-2","Signal processing"]},
+ {t:"Automated microphone calibration bench",ctx:"ACOEM, COFRAC-accredited laboratory, 2025-2026",st:"op",
+  why:"In the metrology laboratory, microphone calibration required manual settings and data entry. This caused variation between operators and a risk of errors on certificates.",
+  did:["MET/CAL procedures for sensitivity at 1 kHz (comparison method, IEC 61094-5) and frequency response from 125 Hz to 16 kHz (electrostatic actuator, IEC 61094-6).","Control of a generator, a multimeter and a switching matrix over GPIB and RS232; the matrix, not supported natively by MET/CAL, is driven by loading its DLL.","Uncertainties calculated according to the GUM (root sum of squares, coverage factor k = 2).","Results stored in SQL Server and PDF certificate generated by Crystal Reports: no more manual data entry."],
+  r:"The full chain, from instrument control to the PDF certificate, works. A comparative measurement campaign is still needed to validate the bench metrologically.",
+  tech:["MET/CAL","GPIB","SCPI","SQL Server","Crystal Reports","Metrology","GUM"]},
+ {t:"Vision-guided robotic sorting cell",ctx:"DNIIT, Danang, Vietnam, 2026",st:"done",
+  why:"A 14-week international exchange. The original topic, spiking neural networks under ROS 2, was not feasible on the available platform. With the supervisors, it was redirected to a cell that identifies and sorts objects on a conveyor.",
+  did:["Detection by background subtraction (MOG2) and by colour in HSV space, with white balance correction.","Object tracking with a Kalman filter, pixel-to-millimetre calibration, speed estimation.","Prototype validated on a webcam, then ported to an industrial GigE Vision camera.","ABB IRB 1200 robot programmed in RAPID, simulated in RobotStudio, then synchronised with the conveyor (Conveyor Tracking)."],
+  r:"Full chain integrated: objects are detected, tracked and picked from the moving conveyor, then placed according to their colour.",
+  tech:["Python","OpenCV","Kalman filter","GigE Vision","ABB RAPID","RobotStudio","English"]}],
+ ecole:[
+ {t:"Autonomous navigation of a TurtleBot3",ctx:"Final-year project, in a pair",st:"run",
+  why:"The aim is to navigate a mobile robot indoors using a map built with lidar.",
+  did:["ROS 2 Jazzy environment in a Docker container, SLAM with Cartographer and an RPLidar A1.","Raspberry Pi 4 running Ubuntu 24.04, set up headless (cloud-init, SSH)."],
+  r:"Lidar mapping works and the Raspberry Pi is reachable remotely. Next step: control the robot from the PC.",
+  tech:["ROS 2","SLAM","Docker","Raspberry Pi","Linux"],gh:"https://github.com/Ndeye-khady/Turtlebot3_SLAM"},
+ {t:"Gesture recognition on a microcontroller",ctx:"Embedded AI hackathon",st:"run",
+  why:"Five gestures must be recognised from the sensors of an STM32 board, with a model that fits in the microcontroller's memory.",
+  did:["Collection and labelling of time series with Label Studio.","PyTorch pipeline, quantisation and C code generation, practised first in lab sessions."],
+  r:"The labelling tool is configured for the five classes; data recording is under way.",
+  tech:["PyTorch","Quantisation","STM32","TinyML"]},
+ {t:"Successive approximation ADC",ctx:"Electronics project",st:"done",
+  why:"Design a successive approximation analogue-to-digital converter, from schematic to measurement.",
+  did:["PCB designed in KiCad and validated by bench measurements.","Control logic simulated in Quartus, performance analysed in LTSpice.","Real-time acquisition and transmission over RS232 on ESP32 and Arduino, frequency analysis shown on a TFT screen."],
+  tech:["KiCad","Quartus","LTSpice","ESP32","RS232"]},
+ {t:"Security analysis of an embedded system",ctx:"Cybersecurity project",st:"done",
+  why:"The goal is to find the weak points of an STM32-based system that talks to sensors and an EEPROM.",
+  did:["Encrypted data transmission on STM32 over UART.","Analysis of I2C exchanges with an EEPROM and temperature sensors, then proposed countermeasures."],
+  tech:["STM32","UART","I2C","Encryption"]},
+ {t:"Advanced final-year lab work",ctx:"Embedded systems minor",st:"",
+  why:"Lab sessions that complement the projects above.",
+  did:["Embedded Linux on ZedBoard: kernel build with PetaLinux and a character driver for the LEDs.","FreeRTOS on ESP32-S3: tasks, message queues, semaphores and mutexes.","IoT on ESP32-C6: ADC, UART, I2C, MQTT, Node-RED.","Verification of a router in SystemVerilog and UVM."],
+  tech:["Embedded Linux","PetaLinux","FreeRTOS","ESP-IDF","UVM"]}],
+ cases:[
+ {t:"The TLS handshake that failed on the modem",p:"On the modem, opening the TLS connection returned -1. Yet the same key and certificate worked in Python on a PC.",h:"The network and the clock had already been validated separately. I then checked the files loaded on the modem, then their format.",c:"The modem's TLS stack only accepts private keys in PKCS#8 format. Python and OpenSSL also accept the older format, which hid the problem.",s:"I converted the key with OpenSSL and the handshake went through. The conversion is now a step in the provisioning procedure."},
+ {t:"No overload detected at 31.5 Hz",p:"During an IEC 61672-2 test, the sound level meter never triggered its overload indicator for the negative half-cycle at 31.5 Hz, even with the generator at maximum.",h:"The same code worked at 1 and 4 kHz, and on another sound level meter model. Adding an attenuator changed nothing. I then calculated the signal duration and its attenuation.",c:"At 31.5 Hz, the half-cycle lasts 15.8 ms instead of 0.5 ms at 1 kHz, and A-weighting attenuates the signal by about 39 dB. The generator cannot deliver enough voltage.",s:"I concluded it was a physical limit of the bench, not a software fault, which was consistent with this test being absent from both models' type approval reports."},
+ {t:"An industrial camera that returned no image",p:"Once the processing was moved from the webcam to the GigE Vision camera, the program no longer received any image, and showed no error message.",h:"The algorithms were already validated on the webcam, so the cause had to be in the camera configuration.",c:"The camera was waiting for an external trigger, then stopped after a single image. It also kept resolution settings from one session to the next.",s:"I switched the camera to free-running continuous acquisition, and its parameters are now reset at every start-up."}],
+ skills:[["Languages",["C","Python","C#","Java","SQL","VHDL","Verilog","SystemVerilog","ARM assembly"]],["Embedded and real-time",["STM32","ESP32 (ESP-IDF)","FreeRTOS","Embedded Linux","PetaLinux","Kernel drivers","Telit AppZone modem","FPGA and SoC FPGA"]],["Communication and IoT",["LTE-M","MQTT","TLS and certificates","HTTP / REST","UART","I2C","SPI","RS232","GPIB / SCPI"]],["Test and measurement",["Automated test benches","IEC 61672","IEC 61260","IEC 61094","Uncertainty (GUM)","MET/CAL","TestStand"]],["Robotics, vision and AI",["ROS 2","OpenCV","Kalman filter","ABB RAPID","PyTorch","Model quantisation"]],["Tools",["Git","Docker","KiCad","LTSpice","Quartus","Cadence","MATLAB","Wireshark","Streamlit","Crystal Reports"]]]
+}};
+
+const ICO={ok:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m8 12.5 2.7 2.7L16 9.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+ run:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
+ moon:'<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
+ sun:'<circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>'};
+
+let lang='fr';
+const tags=a=>'<div class="tags">'+a.map(x=>'<span class="tag">'+esc(x)+'</span>').join('')+'</div>';
+const card=p=>{const u=UI[lang];const st=p.st?`<span class="st${p.st==='run'?'':' ok'}">${p.st==='run'?ICO.run:ICO.ok}${esc(u.st[p.st])}</span>`:'';
+ return `<article class="card"><div class="k"><span>${esc(p.ctx)}</span>${st}</div><h3>${esc(p.t)}</h3><p>${esc(p.why)}</p><ul>${p.did.map(d=>'<li>'+esc(d)+'</li>').join('')}</ul>${p.r?'<p class="res"><b>'+esc(u.res)+'</b> '+esc(p.r)+'</p>':''}${tags(p.tech)}${p.gh?'<p style="margin:12px 0 0"><a href="'+esc(p.gh)+'">'+esc(u.gh)+'</a></p>':''}</article>`};
+const nb=s=>s.replace(/LTE-M/g,'LTE‑M').replace(/\b(CEI|IEC) (6\d{4})/g,'$1 $2').replace(/(\d) (ms|Hz|kHz|dB)\b/g,'$1 $2');
+
+function render(){
+ const d=DATA[lang],u=UI[lang];
+ document.getElementById('pro').innerHTML=nb(d.pro.map(card).join(''));
+ document.getElementById('ecole').innerHTML=nb(d.ecole.map(card).join(''));
+ document.getElementById('cases').innerHTML=nb(d.cases.map(c=>`<article class="case"><h3>${esc(c.t)}</h3><dl><dt>${u.dl[0]}</dt><dd>${esc(c.p)}</dd><dt>${u.dl[1]}</dt><dd>${esc(c.h)}</dd><dt>${u.dl[2]}</dt><dd>${esc(c.c)}</dd><dt>${u.dl[3]}</dt><dd>${esc(c.s)}</dd></dl></article>`).join(''));
+ document.getElementById('skills').innerHTML=d.skills.map(([h,a])=>`<div><h3>${esc(h)}</h3>${tags(a)}</div>`).join('');
+}
+
+const FR={};
+document.querySelectorAll('[data-i18n]').forEach(e=>{FR[e.dataset.i18n]=e.innerHTML});
+document.querySelectorAll('[data-i18n-alt]').forEach(e=>{FR[e.dataset.i18nAlt]=e.alt});
+document.querySelectorAll('[data-i18n-aria]').forEach(e=>{FR[e.dataset.i18nAria]=e.getAttribute('aria-label')});
+const tr=k=>lang==='en'&&EN[k]!=null?EN[k]:FR[k];
+const bFr=document.getElementById('lfr'),bEn=document.getElementById('len');
+
+function setLang(l){
+ lang=l==='en'?'en':'fr';
+ document.documentElement.lang=lang;
+ document.querySelectorAll('[data-i18n]').forEach(e=>{e.innerHTML=nb(tr(e.dataset.i18n))});
+ document.querySelectorAll('[data-i18n-alt]').forEach(e=>{e.alt=tr(e.dataset.i18nAlt)});
+ document.querySelectorAll('[data-i18n-aria]').forEach(e=>{e.setAttribute('aria-label',tr(e.dataset.i18nAria))});
+ document.title=UI[lang].title;
+ document.querySelector('meta[name=description]').setAttribute('content',UI[lang].desc);
+ bFr.setAttribute('aria-pressed',lang==='fr');bEn.setAttribute('aria-pressed',lang==='en');
+ render();paintTheme();
+}
+
+const root=document.documentElement,mq=window.matchMedia?matchMedia('(prefers-color-scheme: dark)'):null;
+let theme=store.get('nkd-theme');
+const cur=()=>theme||(mq&&mq.matches?'dark':'light');
+function paintTheme(){
+ const t=cur(),u=UI[lang];root.setAttribute('data-theme',t);
+ document.getElementById('thi').innerHTML=t==='dark'?ICO.sun:ICO.moon;
+ document.getElementById('tht').textContent=t==='dark'?u.light:u.dark;
+ document.getElementById('thm').setAttribute('aria-label',t==='dark'?u.toLight:u.toDark);
+}
+document.getElementById('thm').addEventListener('click',()=>{theme=cur()==='dark'?'light':'dark';store.set('nkd-theme',theme);paintTheme()});
+if(mq&&mq.addEventListener)mq.addEventListener('change',()=>{if(!store.get('nkd-theme'))paintTheme()});
+
+bFr.addEventListener('click',()=>{store.set('nkd-lang','fr');setLang('fr')});
+bEn.addEventListener('click',()=>{store.set('nkd-lang','en');setLang('en')});
+setLang(store.get('nkd-lang')||'fr');
+
+const links=[...document.querySelectorAll('#navl a')],navl=document.getElementById('navl');
+const mark=id=>{links.forEach(a=>{const on=a.getAttribute('href')==='#'+id;a.classList.toggle('on',on);if(on){a.setAttribute('aria-current','true');const x=a.offsetLeft-navl.clientWidth/2+a.clientWidth/2;navl.scrollTo({left:Math.max(0,x),behavior:'smooth'})}else a.removeAttribute('aria-current')})};
+if('IntersectionObserver' in window){
+ const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)mark(e.target.id)})},{rootMargin:'-45% 0px -50% 0px'});
+ links.forEach(a=>{const s=document.querySelector(a.getAttribute('href'));if(s)io.observe(s)});
+ const io2=new IntersectionObserver(es=>{if(es[0].isIntersecting)mark('')},{threshold:.35});
+ io2.observe(document.querySelector('.top'));
+}
+addEventListener('scroll',()=>{if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)mark('contact')},{passive:true});
+}
+</script>
+</body>
+</html>
